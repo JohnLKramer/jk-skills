@@ -28,7 +28,7 @@ Also use `splitStatements:false` when a single changeset intentionally runs mult
 **Wrong** (fails with `Unterminated dollar quote started at position … in SQL DO $$`):
 
 ```sql
---changeset jkramer:20260820114000:1
+--changeset <author>:<unique-id>:1
 DO $$
 BEGIN
   RAISE EXCEPTION 'nope';
@@ -38,7 +38,7 @@ END $$;
 **Right:**
 
 ```sql
---changeset jkramer:20260820114000:1 splitStatements:false
+--changeset <author>:<unique-id>:1 splitStatements:false
 DO $$
 BEGIN
   RAISE EXCEPTION 'nope';

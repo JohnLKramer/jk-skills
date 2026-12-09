@@ -10,7 +10,7 @@ description: >-
 
 ## Overview
 
-`scripts/scaffold.sh` creates a Next.js 16 App Router project managed by mise
+`scripts/scaffold.sh` creates a Next.js App Router project managed by mise
 and wired to the rules in [standards.md](standards.md). Run the script; do not
 re-derive its steps by hand. Every rule in the standards names its enforcing
 tool, and the script installs and configures those tools.
@@ -18,11 +18,12 @@ tool, and the script installs and configures those tools.
 ## Scaffold
 
 1. Confirm the target directory with the user. It must not exist or must be empty.
-2. Run `bash scripts/scaffold.sh <target-dir>` (path relative to this skill).
-   It installs Node and pnpm through mise, runs `create-next-app`, then adds
+2. Run `bash scripts/scaffold.sh <target-dir> > /tmp/scaffold.log 2>&1; echo "exit=$?"; tail -n 20 /tmp/scaffold.log`
+   (script path relative to this skill). It installs Node and pnpm through mise, runs `create-next-app`, then adds
    typed ESLint, Prettier, dependency-cruiser, knip, Vitest, MSW, Playwright,
    axe, lefthook, Zod, and `@t3-oss/env-nextjs`.
-3. Run `mise run check` in the new project. It must pass before you report done.
+3. Run `mise run check > /tmp/check.log 2>&1; echo "exit=$?"; tail -n 30 /tmp/check.log`
+   in the new project. It must pass before you report done.
 4. Tell the user the next steps the script cannot do for them:
    `pnpm exec playwright install chromium` before `mise run e2e`; `git init`
    then `pnpm exec lefthook install` if the project is not yet a repository;
@@ -51,11 +52,8 @@ your config.
 - Do not run `mise use -g`; the pin belongs in the project's `mise.toml`.
 - `tsc` runs with no file arguments. Never pass staged files to it from a hook;
   that makes it ignore `tsconfig.json`.
-- Both baselines without this skill pinned only Node, used npm, kept the
-  default ESLint and `tsconfig`, and added no tests or boundary rules. Fixing
-  those after the fact is the work this skill exists to avoid.
-- MSW 3 renamed the option to `onUnhandledFrame`. If a template fails
-  typecheck after a dependency bump, check the library's current types first.
+- If a template fails typecheck after a dependency bump, check the library's
+  current types first.
 - After changing a template, re-run the script in a scratch directory and run
   `mise run check` there. A green check on a fresh scaffold is the test.
 

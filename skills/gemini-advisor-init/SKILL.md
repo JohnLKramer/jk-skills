@@ -21,7 +21,7 @@ Output: `.advisor/guidance.json`. Prose guidance is not accepted; the script val
 }
 ```
 
-Write each principle statement as a decision rule that names both sides: what to prefer, and when the alternative applies ("Prefer ghost outline buttons in secondary modals; reserve solid fills for the single primary action on a page"). A one-sided preference leaves the advisor unsure and it escalates; the two-sided rule moved a live test from 0.53 to 0.98 confidence.
+Write each principle statement as a decision rule that names both sides: what to prefer, and when the alternative applies ("Prefer ghost outline buttons in secondary modals; reserve solid fills for the single primary action on a page"). A one-sided preference leaves the advisor unsure and it escalates.
 
 Keep it small: a mandate, roughly 5 to 10 principles, each one statement with a reason. `escalation_mode` is `stop` (halt and ask the human) or `defer` (use the advisor's best choice, review later); the gemini-advisor skill defines both. Optional `model` and `endpoint` keys override the API defaults.
 

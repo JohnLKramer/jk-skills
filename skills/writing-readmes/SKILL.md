@@ -49,18 +49,6 @@ A README's job is to sell the *why* before it explains the *how*. A developer de
 - Don't bury the hook under a badge wall or a spec-first technical definition.
 - Don't add a logo, badge, or doc-tab link for something that doesn't exist in the source material.
 
-## Quick Reference
-
-| Section | Purpose | Placement |
-|---|---|---|
-| Logo | Brand/recognition | Top, centered |
-| Doc tabs (Changelog/License/Contributing) | Wayfinding to other top-level docs | Just under title/badges |
-| Hook | Why a developer should care | First prose, before any spec definition |
-| Table of Contents | Skimmability | Before the first section |
-| Quickstart | Get running fast | Early, before feature deep-dives |
-| Feature sections | Depth on demand | After quickstart, progressive disclosure |
-| Architecture/security | Rigor for those who need it | Last, why-in-plain-English before specs |
-
 ## Reference READMEs
 
 Good examples of hook, skimmability, and humanized voice:

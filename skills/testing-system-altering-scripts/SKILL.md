@@ -29,7 +29,8 @@ If any of those apply, run it inside a throwaway container, not on the host:
 docker run --rm \
   -v "$(pwd)/scripts/install.sh:/install.sh:ro" \
   python:3.12-slim \
-  bash -c "apt-get update -qq && apt-get install -y -qq curl >/dev/null && bash /install.sh"
+  bash -c "apt-get update -qq && apt-get install -y -qq curl >/dev/null && bash /install.sh" \
+  > /tmp/container-run.log 2>&1; echo "exit=$?"; tail -n 30 /tmp/container-run.log
 ```
 
 - **Base image matches the target environment** — the image the script will actually run against in practice (e.g. `python:3.12-slim` for a Python bootstrap script), not an arbitrary one.
